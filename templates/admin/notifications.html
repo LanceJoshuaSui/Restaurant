@@ -1,0 +1,54 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}
+Notifications
+{% endblock %}
+
+{% block content %}
+
+<div class="admin-page">
+    <div class="admin-header">
+        <div>
+            <h1>Notifications</h1>
+            <p>
+                Stay updated with inventory and system alerts.
+            </p>
+        </div>
+    </div>
+    <div class="notifications-container">
+        {% for notification in notifications %}
+        <div class="notification-card {{ notification.type }}">
+            <div class="notification-icon">
+                {% if notification.type == "low_stock" %}
+                    ⚠️
+                {% elif notification.type == "out_of_stock" %}
+                    🚫
+                {% elif notification.type == "expiration" %}
+                    ⏰
+                {% elif notification.type == "order" %}
+                    🛒
+                {% elif notification.type == "reservation" %}
+                    📅
+                {% else %}
+                    🔔
+                {% endif %}
+            </div>
+            <div class="notification-content">
+                <h3>{{ notification.title }}</h3>
+                <p>{{ notification.message }}</p>
+                <small>{{ notification.created_at }}</small>
+            </div>
+        </div>
+        {% else %}
+        <div class="empty-notification">
+            <div class="empty-icon">🔔</div>
+            <h2>No Notifications</h2>
+            <p>
+                Everything looks good.
+            </p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

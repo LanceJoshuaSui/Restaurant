@@ -1,0 +1,100 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}
+Reservations
+{% endblock %}
+
+{% block content %}
+
+<div class="admin-page">
+    <div class="admin-header">
+        <div>
+            <h1>Reservation Management</h1>
+            <p>
+                Manage restaurant reservations
+            </p>
+        </div>
+    </div>
+    <div class="table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Table</th>
+                    <th>Guests</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for reservation in reservations %}
+                <tr>
+                    <td>
+                        #{{ reservation.reservation_id }}
+                    </td>
+                    <td>
+                        {{ reservation.name }}
+                    </td>
+                    <td>
+                        Table {{ reservation.table_number }}
+                    </td>
+                    <td>
+                        {{ reservation.guests }}
+                    </td>
+                    <td>
+                        {{ reservation.reservation_date }}
+                    </td>
+                    <td>
+                        {% if reservation.status == 'pending' %}
+                            <span class="status-badge pending">
+                                🟡 Pending
+                            </span>
+                        {% elif reservation.status == 'confirmed' %}
+                            <span class="status-badge ready">
+                                🔵 Confirmed
+                            </span>
+                        {% elif reservation.status == 'completed' %}
+                            <span class="status-badge completed">
+                                🟢 Completed
+                            </span>
+                        {% elif reservation.status == 'cancelled' %}
+                            <span class="status-badge cancelled">
+                                🔴 Cancelled
+                            </span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <form method="POST" action="/admin/reservations/update/{{ reservation.reservation_id }}" class="reservation-form">
+                            <select name="status" class="reservation-select" onchange="this.form.submit()">
+                                <option value="pending"
+                                    {% if reservation.status == 'pending' %}selected{% endif %}>
+                                    Pending
+                                </option>
+                                <option value="confirmed"
+                                    {% if reservation.status == 'confirmed' %}selected{% endif %}>
+                                    Confirmed
+                                </option>
+                                <option value="cancelled"
+                                    {% if reservation.status == 'cancelled' %}selected{% endif %}>
+                                    Cancelled
+                                </option>
+                                <option value="completed"
+                                    {% if reservation.status == 'completed' %}selected{% endif %}>
+                                    Completed
+                                </option>
+                            </select>
+                            <button type="submit" class="update-btn">
+                                ✔ Save
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

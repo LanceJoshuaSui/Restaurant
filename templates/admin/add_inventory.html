@@ -1,0 +1,72 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}
+Add Inventory
+{% endblock %}
+
+{% block content %}
+
+<div class="inventory-form-page">
+    <div class="inventory-form-card">
+        <h1>Add Inventory Item</h1>
+        <p class="inventory-subtitle">
+            Add a new ingredient or stock item.
+        </p>
+        <form method="POST">
+            <div class="form-group">
+                <label>Item Name</label>
+                <input type="text" name="item_name" required>
+            </div>
+            <div class="form-group">
+                <label>Category</label>
+                <select name="category">
+                    <option>Meat</option>
+                    <option>Vegetables</option>
+                    <option>Dairy</option>
+                    <option>Beverages</option>
+                    <option>Condiments</option>
+                    <option>Dry Goods</option>
+                    <option>Others</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Quantity</label>
+                <input type="number" name="quantity" required>
+            </div>
+            <div class="form-group">
+                <label>Unit</label>
+                <select name="unit">
+                    <option>kg</option>
+                    <option>g</option>
+                    <option>L</option>
+                    <option>mL</option>
+                    <option>pcs</option>
+                    <option>bottles</option>
+                    <option>packs</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Low Stock Threshold</label>
+                <input type="number" name="threshold" value="10">
+            </div>
+            <div class="form-group">
+                <label>Date Received</label>
+                <input type="date" name="received_date" required>
+            </div>
+            <div class="form-group">
+                <label>Expiration Date</label>
+                <input type="date" name="expiration_date">
+            </div>
+            <div class="form-actions">
+                <a href="/admin/inventory" class="back-btn">
+                    ← Back to Inventory
+                </a>
+                <button type="submit" class="reserve-btn">
+                    + Add Inventory
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}
+My Receipts
+{% endblock %}
+
+{% block content %}
+
+<div class="receipt-page">
+
+    <h1>
+        My Receipts
+    </h1>
+
+    <div class="receipt-table">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Order ID</th>
+                    <th>Date</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Receipt</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for order in orders %}
+
+                <tr>
+
+                    <td>
+                        #{{ order.order_id }}
+                    </td>
+
+                    <td>
+                        {{ order.order_date }}
+                    </td>
+
+                    <td>
+                        ₱{{ order.total_amount }}
+                    </td>
+
+                    <td>
+                        {{ order.payment_status }}
+                    </td>
+
+                    <td>
+
+                        {% if order.payment_status == 'paid' %}
+                    
+                            <a
+                                href="/receipt/{{ order.order_id }}"
+                                target="_blank"
+                                class="receipt-btn">
+                
+                                📄 Download
+                    
+                            </a>
+                    
+                        {% else %}
+                    
+                            <span class="receipt-unavailable">
+                    
+                                Not Available
+                    
+                            </span>
+                    
+                        {% endif %}
+                    
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

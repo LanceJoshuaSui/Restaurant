@@ -1,0 +1,67 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}
+Menu Management
+{% endblock %}
+
+{% block content %}
+
+<div class="admin-page">
+    <div class="admin-header">
+        <div>
+            <h1>Menu Management</h1>
+            <p>Manage restaurant menu items</p>
+        </div>
+        <a href="/admin/menu/add" class="admin-btn">
+            + Add New Item
+        </a>
+    </div>
+    <div class="table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Category</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if items %}
+                    {% for item in items %}
+                    <tr>
+                        <td>{{ item.item_id }}</td>
+                        <td>
+                            {% if item.image %}
+                            <img
+                                src="{{ item.image }}"
+                                alt="{{ item.name }}"
+                                class="food-thumb">
+                            {% else %}
+                            No Image
+                            {% endif %}
+                        </td>
+                        <td>{{ item.name }}</td>
+                        <td>₱{{ item.price }}</td>
+                        <td>{{ item.category }}</td>
+                        <td>
+                            <a href="/admin/menu/edit/{{ item.item_id }}" class="edit-btn">Edit</a>
+                            <a href="/admin/menu/delete/{{ item.item_id }}" class="delete-btn" onclick="return confirm('Delete this item?')">Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="6" style="text-align:center;">
+                            No menu items found.
+                        </td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

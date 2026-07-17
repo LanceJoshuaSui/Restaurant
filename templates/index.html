@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}
+Home
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>
+            Delicious Food
+            <span>
+                Delivered Fresh
+            </span>
+        </h1>
+        <p>
+            Reserve tables, order food,
+            and track your orders online.
+        </p>
+        <a href="/menu" class="btn">Explore Menu</a>
+    </div>
+</section>
+<section class="features">
+    <div class="feature-container">
+        <div class="card">
+            <h3>
+                🍔 Food Ordering
+            </h3>
+            <p>
+                Order your favorite meals online.
+            </p>
+            </div>
+            <div class="card">
+            <h3>
+                📅 Reservations
+            </h3>
+            <p>
+                Book your table easily.
+            </p>
+        </div>
+        <div class="card">
+            <h3>
+                🚚 Tracking
+            </h3>
+            <p>
+                Track your order status.
+            </p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

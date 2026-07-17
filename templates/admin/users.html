@@ -1,0 +1,73 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}
+Users Management
+{% endblock %}
+
+{% block content %}
+
+<div class="admin-page">
+    <div class="admin-header">
+        <div>
+            <h1>User Management</h1>
+            <p>
+                Manage restaurant users
+            </p>
+        </div>
+    </div>
+    <div class="table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Created</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>
+                        {{ user.user_id }}
+                    </td>
+                    <td>
+                        {{ user.name }}
+                    </td>
+                    <td>
+                        {{ user.email }}
+                    </td>
+                    <td>
+                        <form method="POST" action="/admin/users/update/{{ user.user_id }}">
+                            <select name="role" class="reservation-select">
+                                <option value="customer" {% if user.role == 'customer' %} selected {% endif %}>
+                                    Customer
+                                </option>
+                                <option value="staff" {% if user.role == 'staff' %} selected {% endif %}> 
+                                    Staff
+                                </option>
+                                <option value="admin" {% if user.role == 'admin' %} selected {% endif %}>
+                                    Admin
+                                </option>
+                            </select>
+                    </td>
+                    <td>
+                        {{ user.created_at }}
+                    </td>
+                    <td>
+                        <button type="submit"class="update-btn">Update</button>
+                        </form>
+                        <a href="/admin/users/delete/{{ user.user_id }}" class="delete-btn" onclick="return confirm('Delete this user?')">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

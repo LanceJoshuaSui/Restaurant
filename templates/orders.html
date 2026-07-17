@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}
+My Orders
+{% endblock %}
+
+{% block content %}
+
+<div class="orders-page">
+    <div class="orders-header">
+        <h1>
+            My Orders
+        </h1>
+        <p>
+            View your order history
+        </p>
+    </div>
+    {% if orders %}
+        <div class="orders-grid">
+            {% for order in orders %}
+            <div class="order-card">
+                <div class="order-top">
+                    <h3>
+                        Order #{{ order.order_id }}
+                    </h3>
+                    <span class="status status-{{ order.status }}">
+                        {{ order.status }}
+                    </span>
+                </div>
+                <p>
+                    Total:
+                    ₱{{ order.total_amount }}
+                </p>
+                <p>
+                    Date:
+                    {{ order.order_date }}
+                </p>
+            </div>
+            {% endfor %}
+        </div>
+        
+    {% else %}
+
+        <div class="empty-orders">
+            <h2>
+                No Orders Yet
+            </h2>
+            <a href="/menu" class="checkout-btn">
+                Browse Menu
+            </a>
+        </div>
+
+    {% endif %}
+</div>
+
+{% endblock %}

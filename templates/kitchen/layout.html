@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kitchen Dashboard</title>
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+    <header class="kitchen-topbar">
+
+        <div class="kitchen-brand">
+    
+            <div class="kitchen-logo">
+    
+                {% if active_page == 'waiter' %}
+                    🍽️
+                {% else %}
+                    🍳
+                {% endif %}
+    
+            </div>
+    
+            <div class="kitchen-info">
+    
+                <h1>
+    
+                    {% if active_page == 'waiter' %}
+                        Waiter Dashboard
+                    {% else %}
+                        Kitchen Dashboard
+                    {% endif %}
+    
+                </h1>
+    
+                <p>
+    
+                    {% if active_page == 'waiter' %}
+                        Serve ready orders
+                    {% else %}
+                        Manage incoming orders
+                    {% endif %}
+    
+                </p>
+    
+            </div>
+    
+        </div>
+    
+        <div class="kitchen-actions">
+    
+            {% if active_page == 'kitchen' %}
+    
+                <a
+                    href="/waiter"
+                    class="kitchen-nav-btn">
+    
+                    🍽️ Waiter
+    
+                </a>
+    
+            {% elif active_page == 'waiter' %}
+    
+                <a
+                    href="/kitchen"
+                    class="kitchen-nav-btn">
+    
+                    🍳 Kitchen
+    
+                </a>
+    
+            {% endif %}
+    
+            <a
+                href="/logout"
+                class="kitchen-logout">
+    
+                Logout
+    
+            </a>
+    
+        </div>
+    
+    </header>
+    
+    <main class="kitchen-main">
+    
+        {% block content %}
+        {% endblock %}
+    
+    </main>
+
+</body>
+</html>

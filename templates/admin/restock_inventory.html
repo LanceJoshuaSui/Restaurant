@@ -1,0 +1,40 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}
+Restock Inventory
+{% endblock %}
+
+{% block content %}
+
+<div class="inventory-form-page">
+    <div class="inventory-form-card">
+        <h1>Restock Inventory</h1>
+        <p class="inventory-subtitle">
+            Add new stock for this inventory item.
+        </p>
+        <form method="POST">
+            <div class="form-group">
+                <label>Item</label>
+                <input type="text" value="{{ item.item_name }}" readonly>
+            </div>
+            <div class="form-group">
+                <label>Current Stock</label>
+                <input type="number" value="{{ item.quantity }}" readonly>
+            </div>
+            <div class="form-group">
+                <label>Add Quantity</label>
+                <input type="number" name="quantity" min="1" required>
+            </div>
+            <div class="form-actions">
+                <a href="/admin/inventory" class="back-btn">
+                    ← Back
+                </a>
+                <button class="reserve-btn" type="submit">
+                    📦 Restock
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

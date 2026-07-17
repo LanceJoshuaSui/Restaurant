@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}
+Order Success
+{% endblock %}
+
+{% block content %}
+
+<div class="success-page">
+    <div class="success-card">
+        <div class="success-icon">
+            ✅
+        </div>
+        <h1>
+            Order Placed Successfully!
+        </h1>
+        <p>
+            Your Order #
+            <strong>{{ order_id }}</strong>
+            has been received and is now being processed.
+        </p>
+        <a href="/menu" class="checkout-btn">
+            Continue Shopping
+        </a>
+    </div>
+</div>
+
+{% endblock %}

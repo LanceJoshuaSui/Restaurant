@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}
+Reservation
+{% endblock %}
+
+{% block content %}
+
+<div class="reservation-page">
+    <div class="reservation-card">
+        <h1>
+            Reserve a Table
+        </h1>
+        <p class="reservation-subtitle">
+            Book your table and enjoy a great dining experience.
+        </p>
+        <form method="POST">
+            <div class="form-group">
+                <label>
+                    Table
+                </label>
+                <select name="table_number" required>
+                    <option value="">
+                        Select Table
+                    </option>
+                    <option value="1">
+                        Table 1 (2 Seats)
+                    </option>
+                    <option value="2">
+                        Table 2 (4 Seats)
+                    </option>
+                    <option value="3">
+                        Table 3 (6 Seats)
+                    </option>
+                    <option value="4">
+                        VIP Table
+                    </option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>
+                    Date & Time
+                </label>
+                <input type="datetime-local" name="reservation_date" required>
+            </div>
+            <div class="form-group">
+                <label>
+                    Number of Guests
+                </label>
+                <input type="number" name="guests" min="1" max="20" placeholder="Enter number of guests" required>
+            </div>
+            <button type="submit" class="reserve-btn">
+                Reserve Table
+            </button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

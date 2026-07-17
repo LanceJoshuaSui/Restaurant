@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}
+My Profile
+{% endblock %}
+
+{% block content %}
+
+<div class="profile-page">
+    <div class="profile-card">
+        <div class="profile-avatar-large">
+            {{ user.name[0] | upper }}
+        </div>
+        <h1>
+            {{ user.name }}
+        </h1>
+
+        <p>
+            {{ user.email }}
+        </p>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        <form action="/profile/update" method="POST">
+            <input type="text" name="name" value="{{ user.name }}" required>
+            <button type="submit" class="save-btn">
+                Save Changes
+            </button>
+        </form>
+        <hr>
+        <form action="/profile/password" method="POST">
+            <div class="password-wrapper">
+                <input type="password" name="current_password" placeholder="Current Password" required>
+                <button type="button" class="toggle-password">
+                    👁
+                </button>
+            </div>
+            <div class="password-wrapper">
+                <input type="password" name="new_password" placeholder="New Password" required>
+                <button type="button" class="toggle-password">
+                    👁
+                </button>
+            </div>
+            <div class="password-wrapper">
+                <input type="password" name="confirm_password" placeholder="Confirm New Password" required>
+                <button type="button" class="toggle-password">
+                    👁
+                </button>
+            </div>
+            {% if password_error %}
+                <p class="form-error">
+                    {{ password_error }}
+                </p>
+            {% endif %}
+            {% if password_success %}
+                <p class="form-success">
+                    {{ password_success }}
+                </p>
+            {% endif %}
+            <button type="submit" class="save-btn">
+                Change Password
+            </button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

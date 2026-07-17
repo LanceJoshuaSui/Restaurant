@@ -1,0 +1,87 @@
+{% extends "kitchen/layout.html" %}
+
+{% block content %}
+
+<div class="waiter-page">
+
+<div class="waiter-header">
+
+    <h1>
+        🍽️ Ready Orders
+    </h1>
+
+    <p>
+        Orders ready for serving
+    </p>
+
+</div>
+
+<div class="waiter-grid">
+
+    {% if orders %}
+
+        {% for order in orders %}
+
+        <div class="waiter-card">
+
+            <div class="waiter-order-header">
+
+                <h2>
+                    Order #{{ order.order_id }}
+                </h2>
+
+                <span class="ready-badge">
+                    READY
+                </span>
+
+            </div>
+
+            <p>
+                <strong>Customer:</strong>
+                {{ order.name }}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                {{ order.status }}
+            </p>
+
+            <form
+                action="/waiter/complete/{{ order.order_id }}"
+                method="POST">
+
+                <button
+                    type="submit"
+                    class="serve-btn">
+
+                    ✅ Mark as Served
+
+                </button>
+
+            </form>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-orders">
+
+            <h3>
+                No Ready Orders
+            </h3>
+
+            <p>
+                Waiting for kitchen staff to prepare orders.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</div>
+
+{% endblock %}

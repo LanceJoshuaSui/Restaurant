@@ -1,0 +1,48 @@
+{% extends "kitchen/layout.html" %}
+
+{% block content %}
+
+<div class="kitchen-page">
+    <h1>Kitchen Dashboard</h1>
+    <div class="kitchen-grid">
+
+        {% for order in orders %}
+
+        <div class="kitchen-card">
+            <h2>
+                Order #{{ order.order_id }}
+            </h2>
+            <p>
+                Customer: {{ order.name }}
+            </p>
+            <p>
+                Status: {{ order.status }}
+            </p>
+            <form action="/kitchen/update/{{ order.order_id }}" method="POST">
+                <select name="status" class="status-select" onchange="this.form.submit()">
+                    <option value="pending"
+                        {% if order.status == 'pending' %}selected{% endif %}>
+                        Pending
+                    </option>
+                    <option value="preparing"
+                        {% if order.status == 'preparing' %}selected{% endif %}>
+                        Preparing
+                    </option>
+                    <option value="ready"
+                        {% if order.status == 'ready' %}selected{% endif %}>
+                        Ready
+                    </option>
+                    <option value="completed"
+                        {% if order.status == 'completed' %}selected{% endif %}>
+                        Completed
+                    </option>
+                </select>
+            </form>
+        </div>
+
+        {% endfor %}
+
+    </div>
+</div>
+
+{% endblock %}

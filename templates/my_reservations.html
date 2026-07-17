@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}
+My Reservations
+{% endblock %}
+
+{% block content %}
+
+<div class="reservations-page">
+    <div class="reservations-header">
+        <h1>
+            My Reservations
+        </h1>
+        <p>
+            View your upcoming reservations
+        </p>
+    </div>
+
+    {% if reservations %}
+
+        <div class="reservations-grid">
+
+            {% for reservation in reservations %}
+
+            <div class="reservation-history-card">
+                <div class="reservation-top">
+                    <h3>
+                        Reservation #{{ reservation.reservation_id }}
+                    </h3>
+                    <span class="status status-{{ reservation.status }}">
+                        {{ reservation.status }}
+                    </span>
+                </div>
+                <p>
+                    🍽 Table:
+                    {{ reservation.table_number }}
+                </p>
+                <p>
+                    👥 Guests:
+                    {{ reservation.guests }}
+                </p>
+                <p>
+                    📅 {{ reservation.reservation_date }}
+                </p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-reservations">
+            <h2>
+                No Reservations Yet
+            </h2>
+            <a href="/reservation" class="reserve-btn">
+                Reserve a Table
+            </a>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

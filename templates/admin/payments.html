@@ -1,0 +1,234 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}
+Payments
+{% endblock %}
+
+{% block content %}
+
+<div class="admin-page">
+
+    <div class="admin-header">
+
+        <div>
+
+            <h1>Payment Management</h1>
+
+            <p>
+                Monitor all restaurant payments
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Payment Statistics -->
+
+    <div class="dashboard-stats">
+
+        <div class="stat-card revenue">
+
+            <div class="stat-icon">
+                💰
+            </div>
+
+            <div>
+
+                <h2>
+                    ₱{{ "{:,.2f}".format(payment_stats.total_revenue or 0) }}
+                </h2>
+
+                <p>
+                    Total Revenue
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="stat-card payments">
+
+            <div class="stat-icon">
+                💳
+            </div>
+
+            <div>
+
+                <h2>
+                    {{ payment_stats.total_payments }}
+                </h2>
+
+                <p>
+                    Total Payments
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="stat-card orders">
+
+            <div class="stat-icon">
+                ✅
+            </div>
+
+            <div>
+
+                <h2>
+                    {{ payment_stats.paid }}
+                </h2>
+
+                <p>
+                    Paid
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="stat-card reservations">
+
+            <div class="stat-icon">
+                ⏳
+            </div>
+
+            <div>
+
+                <h2>
+                    {{ payment_stats.pending }}
+                </h2>
+
+                <p>
+                    Pending
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="stat-card customers">
+
+            <div class="stat-icon">
+                ❌
+            </div>
+
+            <div>
+
+                <h2>
+                    {{ payment_stats.failed }}
+                </h2>
+
+                <p>
+                    Failed
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="payment-info">
+
+        <p>
+            💡 Payment records are automatically generated after a successful customer payment and cannot be modified manually.
+        </p>
+
+    </div>
+
+
+    <!-- Payment Table -->
+
+    <div class="table-wrapper">
+
+        <table class="admin-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Transaction</th>
+
+                    <th>Order</th>
+
+                    <th>Customer</th>
+
+                    <th>Amount</th>
+
+                    <th>Method</th>
+
+                    <th>Status</th>
+
+                    <th>Date</th>
+
+                    <th>Invoice</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for payment in payments %}
+
+                <tr>
+
+                    <td>
+                        TXN-{{ "%06d"|format(payment.payment_id) }}
+                    </td>
+                    
+                    <td>
+                        #{{ payment.order_id }}
+                    </td>
+                    
+                    <td>
+                        {{ payment.name }}
+                    </td>
+                    
+                    <td>
+                        ₱{{ "%.2f"|format(payment.amount) }}
+                    </td>
+                    
+                    <td>
+                        <span class="payment-method {{ payment.payment_method }}">
+                            {{ payment.payment_method|replace('_',' ')|title }}
+                        </span>
+                    </td>
+                    
+                    <td>
+                        <span class="status-badge {{ payment.payment_status }}">
+                            {{ payment.payment_status|title }}
+                        </span>
+                    </td>
+                    
+                    <td>
+                        {{ payment.payment_date }}
+                    </td>
+                    
+                    <td>
+                    
+                        <a
+                            href="/admin/invoice/{{ payment.order_id }}"
+                            target="_blank"
+                            class="invoice-btn">
+                    
+                            📄 Invoice
+                    
+                        </a>
+                    
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

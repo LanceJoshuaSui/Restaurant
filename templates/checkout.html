@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}
+Checkout
+{% endblock %}
+
+{% block content %}
+
+<div class="checkout-page">
+    <div class="checkout-card">
+        <h1>Checkout</h1>
+        <div class="checkout-summary">
+            <h2>
+                Total Amount
+            </h2>
+            <div class="checkout-total">
+                ₱{{ total }}
+            </div>
+            <p>
+                Review your order before proceeding to payment.
+            </p>
+        </div>
+        <form method="POST">
+            <button type="submit" class="checkout-btn">
+                Proceed to Payment
+            </button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,259 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}
+Edit Recipe
+{% endblock %}
+
+{% block content %}
+
+<div class="admin-page">
+
+    <div class="admin-header">
+
+        <div>
+
+            <h1>Edit Recipe</h1>
+
+            <p>{{ menu.name }}</p>
+
+        </div>
+
+        <a href="/admin/recipes" class="admin-btn">
+            ← Back
+        </a>
+
+    </div>
+
+    <form method="POST">
+
+        <div class="recipe-card">
+
+            <table class="recipe-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Ingredient</th>
+
+                        <th>Current Stock</th>
+
+                        <th>Quantity Needed</th>
+
+                        <th>Unit</th>
+
+                        <th></th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="recipeBody">
+
+                    {% for ingredient in ingredients %}
+
+                    <tr>
+
+                        <td>
+
+                            <select
+                                name="inventory_id[]"
+                                class="recipe-select">
+
+                                {% for item in inventory %}
+
+                                <option
+                                    value="{{ item.inventory_id }}"
+                                    {% if item.inventory_id == ingredient.inventory_id %}
+                                    selected
+                                    {% endif %}>
+
+                                    {{ item.item_name }}
+
+                                </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                        </td>
+
+                        <td>
+
+                            {% if ingredient.quantity <= 0 %}
+
+                            <span class="stock-badge out">
+
+                                🔴 {{ ingredient.quantity }} {{ ingredient.unit }}
+
+                            </span>
+
+                            {% elif ingredient.quantity <= ingredient.low_stock_threshold %}
+
+                            <span class="stock-badge low">
+
+                                🟡 {{ ingredient.quantity }} {{ ingredient.unit }}
+
+                            </span>
+
+                            {% else %}
+
+                            <span class="stock-badge good">
+
+                                🟢 {{ ingredient.quantity }} {{ ingredient.unit }}
+
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <input
+                                type="number"
+                                step="0.01"
+                                name="quantity_needed[]"
+                                class="recipe-input"
+                                value="{{ ingredient.quantity_needed }}"
+                                required>
+
+                        </td>
+
+                        <td>
+
+                            {{ ingredient.unit }}
+
+                        </td>
+
+                        <td>
+
+                            <button
+                                type="button"
+                                class="remove-btn"
+                                onclick="removeRow(this)">
+
+                                ✖
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="recipe-footer">
+
+            <button
+                type="button"
+                class="add-ingredient-btn"
+                onclick="addIngredient()">
+
+                ➕ Add Ingredient
+
+            </button>
+
+            <button
+                type="submit"
+                class="save-recipe-btn">
+
+                💾 Save Recipe
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+
+    const inventoryOptions = `
+    {% for item in inventory %}
+    <option value="{{ item.inventory_id }}">
+        {{ item.item_name }}
+    </option>
+    {% endfor %}
+    `;
+
+    function addIngredient(){
+
+        const row = `
+
+        <tr>
+
+            <td>
+
+                <select
+                    name="inventory_id[]"
+                    class="recipe-select">
+
+                    ${inventoryOptions}
+
+                </select>
+
+            </td>
+
+            <td>
+
+                -
+
+            </td>
+
+            <td>
+
+                <input
+                    type="number"
+                    step="0.01"
+                    name="quantity_needed[]"
+                    class="recipe-input"
+                    required>
+
+            </td>
+
+            <td>
+
+                -
+
+            </td>
+
+            <td>
+
+                <button
+                    type="button"
+                    class="remove-btn"
+                    onclick="removeRow(this)">
+
+                    ✖
+
+                </button>
+
+            </td>
+
+        </tr>
+
+        `;
+
+        document
+            .getElementById("recipeBody")
+            .insertAdjacentHTML("beforeend", row);
+
+    }
+
+    function removeRow(button){
+
+        button.closest("tr").remove();
+
+    }
+
+</script>
+
+{% endblock %}

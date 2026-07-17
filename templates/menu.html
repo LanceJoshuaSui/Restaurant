@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}
+Menu
+{% endblock %}
+
+{% block content %}
+
+<!-- MENU HEADER -->
+<section class="menu-header">
+    <div class="menu-header-content">
+        <h1>
+            Our <span>Menu</span>
+        </h1>
+        <p>
+            Explore our delicious meals prepared fresh for you.
+        </p>
+    </div>
+</section>
+
+<!-- CATEGORY BUTTONS -->
+<section class="category-section">
+    <button class="category active">All</button>
+    <button class="category">Main Dish</button>
+    <button class="category">Drinks</button>
+    <button class="category">Dessert</button>
+</section>
+
+<!-- FOOD MENU -->
+<section class="menu-section">
+    <div class="menu-container">
+
+        {% for item in items %}
+
+            {% include "components/menu_card.html" %}
+
+        {% endfor %}
+
+    </div>
+</section>
+
+{% endblock %}

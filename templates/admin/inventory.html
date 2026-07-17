@@ -1,0 +1,219 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}
+Inventory
+{% endblock %}
+
+{% block content %}
+
+<div class="admin-page">
+    <div class="admin-header">
+        <div>
+            <h1>Inventory Management</h1>
+            <p>Manage restaurant inventory</p>
+        </div>
+    </div>
+    <div class="inventory-stats">
+        <div class="inventory-stat-card">
+            <span>📦</span>
+            <h2>{{ stats.total_items }}</h2>
+            <p>Total Items</p>
+        </div>
+        <div class="inventory-stat-card">
+            <span>🟢</span>
+            <h2>{{ stats.in_stock }}</h2>
+            <p>In Stock</p>
+        </div>
+        <div class="inventory-stat-card">
+            <span>🟠</span>
+            <h2>{{ stats.low_stock }}</h2>
+            <p>Low Stock</p>
+        </div>
+        <div class="inventory-stat-card">
+            <span>🔴</span>
+            <h2>{{ stats.out_of_stock }}</h2>
+            <p>Out of Stock</p>
+        </div>
+        <div class="inventory-stat-card">
+            <span>📂</span>
+            <h2>{{ stats.total_categories }}</h2>
+            <p>Categories</p>
+        </div>
+        <div class="inventory-stat-card">
+            <span>📈</span>
+            <h2>{{ stats.total_quantity }}</h2>
+            <p>Total Units</p>
+        </div>
+    </div>
+    <div class="inventory-toolbar">
+        <form  action="/admin/inventory" method="GET" class="inventory-search">
+            <input type="text" name="search" placeholder="🔍 Search inventory..." value="{{ search }}">
+            <select name="category" class="category-filter">
+                <option value="">
+                    All Categories
+                </option>
+                {% for c in categories %}
+                <option value="{{ c.category }}" {% if category == c.category %}selected{% endif %}>
+                    {{ c.category }}
+                </option>
+                {% endfor %}
+            </select>
+            <select name="sort" class="sort-filter">
+                <option value="name" {% if sort=="name" %}selected{% endif %}>
+                    A–Z
+                </option>
+                <option value="quantity" {% if sort=="quantity" %}selected{% endif %}>
+                    Lowest Quantity
+                </option>
+                <option value="lowest" {% if sort=="lowest" %}selected{% endif %}>
+                    Low Stock First
+                </option>
+                <option value="newest" {% if sort=="newest" %}selected{% endif %}>
+                    Newest Added
+                </option>
+            </select>
+            <button type="submit">
+                Search
+            </button>
+        </form>
+        <a href="/admin/inventory/add" class="add-btn">
+            ➕ Add Item
+        </a>
+    </div>
+    <div class="table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Item</th>
+                    <th>Category</th>
+                    <th>Quantity</th>
+                    <th>Threshold</th>
+                    <th>Status</th>
+                    <th>Expiration</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+
+            {% for item in inventory %}
+
+                <tr>
+                    <td>
+                        #{{ item.inventory_id }}
+                    </td>
+                    <td>
+                        {{ item.item_name }}
+                    </td>
+                    <td>
+                        {{ item.category }}
+                    </td>
+                    <td>
+                        <strong>
+                            {{ item.quantity }}
+                    
+                            {{ item.unit }}
+                        </strong>
+                        {% set percent = ((item.quantity / (item.low_stock_threshold * 3)) * 100) %}
+                        {% if percent > 100 %}
+                            {% set percent = 100 %}
+                        {% endif %}
+                        <div class="stock-bar">
+                            <div class="stock-fill
+                                {% if item.quantity == 0 %}
+                                    out
+                                {% elif item.quantity <= item.low_stock_threshold %}
+                                    low
+                                {% elif item.quantity <= item.low_stock_threshold * 2 %}
+                                    medium
+                                {% else %}
+                                    high
+                                {% endif %}"
+                                style="width: {{ item.stock_percent }}%;">
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        {{ item.low_stock_threshold }}
+
+                        {{ item.unit }}
+                    </td>
+                    <td>
+                        {% if item.quantity == 0 %}
+                        <span class="stock-status out">
+                            🔴 Out of Stock
+                        </span>
+                        {% elif item.quantity <= item.low_stock_threshold %}
+                        <span class="stock-status low">
+                            🟠 Low Stock
+                        </span>
+                        {% else %}
+                        <span class="stock-status good">
+                            🟢 In Stock
+                        </span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if item.expiration_date %}
+                            <div>
+                                {{ item.expiration_date }}
+                            </div>
+                            {% if item.days_until_expiry < 0 %}
+                                <span class="expiry-status expired">
+                                    🔴 Expired
+                                </span>
+                            {% elif item.days_until_expiry <= 7 %}
+                                <span class="expiry-status warning">
+                                    🟠 {{ item.days_until_expiry }} day(s) left
+                                </span>
+                            {% else %}
+                                <span class="expiry-status fresh">
+                                    🟢 Fresh
+                                </span>
+                            {% endif %}
+                        {% else %}
+                            <span class="expiry-status none">
+                                —
+                            </span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="inventory-actions">
+                            <a href="/admin/inventory/restock/{{ item.inventory_id }}" class="restock-btn">
+                                📦 Restock
+                            </a>
+                            <a href="/admin/inventory/edit/{{ item.inventory_id }}" class="edit-btn">
+                                ✏ Edit
+                            </a>
+                            <form action="/admin/inventory/delete/{{ item.inventory_id }}" method="POST" class="delete-form">
+                                <button class="delete-btn" onclick="return confirm('Delete this inventory item?')">
+                                    🗑 Delete
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <div class="pagination">
+            {% if page > 1 %}
+            <a href="?page={{ page-1 }}&search={{ search }}&category={{ category }}&sort={{ sort }}" class="page-btn">
+                ← Previous
+            </a>
+            {% endif %}
+            {% for p in range(1, total_pages + 1) %}
+            <a href="?page={{ p }}&search={{ search }}&category={{ category }}&sort={{ sort }}" class="page-btn {% if p == page %}active{% endif %}">
+                {{ p }}
+            </a>
+            {% endfor %}
+            {% if page < total_pages %}
+            <a href="?page={{ page+1 }}&search={{ search }}&category={{ category }}&sort={{ sort }}" class="page-btn">
+                Next →
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

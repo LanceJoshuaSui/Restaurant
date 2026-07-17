@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+    <title>
+        {% block title %}
+        Admin Dashboard
+        {% endblock %}
+    </title>
+    <script>
+        if (
+            localStorage.getItem('sidebarCollapsed')
+            === 'true'
+        ) {
+            document.documentElement.classList.add(
+                'sidebar-collapsed'
+            );
+        }
+    </script>
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}">
+</head>
+<body>
+    <div class="admin-wrapper">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo" id="sidebarToggle">
+                    <div class="logo-icon">
+                        🍽️
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-title">
+                            Restaurant
+                        </span>
+                    
+                        <span class="logo-subtitle">
+                            Admin Panel
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <ul>
+                <li>
+                    <a href="/admin/dashboard" 
+                        class="{% if active_page == 'dashboard' %}active{% endif %}">
+                        📊 <span>Dashboard</span>
+                    </a>    
+                </li>
+                <li>
+                    <a href="/admin/orders"
+                       class="{% if active_page == 'orders' %}active{% endif %}">
+                        🛒 <span>Orders</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/admin/reservations"
+                       class="{% if active_page == 'reservations' %}active{% endif %}">
+                        📅 <span>Reservations</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/admin/menu"
+                       class="{% if active_page == 'menu' %}active{% endif %}">
+                        🍔 <span>Menu</span>
+                    </a>
+                </li>
+                <li class="{% if active_page == 'recipes' %}active{% endif %}">
+                    <a href="/admin/recipes">
+                        🧾
+                        <span>Recipes</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/admin/inventory"
+                       class="{% if active_page == 'inventory' %}active{% endif %}">
+                        📦 <span>Inventory</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/admin/inventory/history"
+                       class="{% if active_page == 'inventory_history' %}active{% endif %}">
+                        📜 <span>Inventory History</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/admin/payments"
+                       class="{% if active_page == 'payments' %}active{% endif %}">
+                        💳 <span>Payments</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/admin/notifications" class="{% if active_page == 'notifications' %}active{% endif %}">
+                        <div class="sidebar-item">
+                            <div class="sidebar-left">
+                                🔔 <span>Notifications</span>
+                            </div>
+                            {% if unread_notifications > 0 %}
+                            <span class="sidebar-badge">
+                                {% if unread_notifications > 99 %}
+                                    99+
+                                {% else %}
+                                    {{ unread_notifications }}
+                                {% endif %}
+                            </span>
+                            {% endif %}
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/admin/users"
+                       class="{% if active_page == 'users' %}active{% endif %}">
+                        👥 <span>Users</span>
+                    </a>
+                </li>
+            </ul>
+            <a href="/logout" class="logout-btn">
+                🚪 <span>Logout</span>
+            </a>
+        </aside>
+        <!-- MAIN CONTENT -->
+        <main class="admin-content">
+    
+            {% block content %}
+            {% endblock %}
+    
+        </main>
+    </div>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</html>

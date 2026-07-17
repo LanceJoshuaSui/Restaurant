@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}
+Payment Success
+{% endblock %}
+
+{% block content %}
+
+<div class="success-page">
+    <div class="success-card">
+        <div class="success-icon">
+            ✅
+        </div>
+        <h1>
+            Payment Successful
+        </h1>
+        <p>
+            Your payment has been recorded successfully.
+        </p>
+        <div class="success-actions">
+            <a href="/receipt/{{ order_id }}" target="_blank" class="checkout-btn">
+                📄 Download Receipt
+            </a>
+            <a href="/orders" class="checkout-btn">
+                📦 View Orders
+            </a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

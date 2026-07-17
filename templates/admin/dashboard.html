@@ -1,0 +1,338 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="admin-page">
+    <div class="admin-header">
+        <div>
+            <h1>Restaurant Dashboard</h1>
+            <p>
+                Welcome back, Administrator
+            </p>
+        </div>
+    </div>
+    {% if notifications %}
+    <div class="dashboard-alerts">
+        {% for notification in notifications[:5] %}
+        <div class="dashboard-alert {{ notification.type }}">
+            <div class="alert-icon">
+                {% if notification.type == "low_stock" %}
+                    ⚠️
+                {% elif notification.type == "out_of_stock" %}
+                    🚫
+                {% elif notification.type == "expiration" %}
+                    ⏰
+                {% else %}
+                    🔔
+                {% endif %}
+            </div>
+            <div class="alert-content">
+                <strong>{{ notification.title }}</strong>
+                <p>{{ notification.message }}</p>
+                <small>{{ notification.created_at }}</small>
+            </div>
+        </div>
+        {% endfor %}
+        <div class="alert-footer">
+            <a href="/admin/notifications">
+                View All Notifications →
+            </a>
+        </div>
+    </div>
+    {% endif %}
+    <div class="dashboard-stats">
+        <div class="stat-card revenue">
+            <div class="stat-icon">
+                💰
+            </div>
+            <div>
+                <h2>
+                    ₱{{ "{:,.2f}".format(stats.monthly_revenue or 0) }}
+                </h2>
+                <p>
+                    Revenue This Month
+                </p>
+            </div>
+        </div>
+        <div class="stat-card orders">
+            <div class="stat-icon">
+                📦
+            </div>
+            <div>
+                <h2>
+                    {{ stats.today_orders }}
+                </h2>
+                <p>
+                    Orders Today
+                </p>
+            </div>
+        </div>
+        <div class="stat-card reservations">
+            <div class="stat-icon">
+                🍽️
+            </div>
+            <div>
+                <h2>
+                    {{ stats.today_reservations }}
+                </h2>
+                <p>
+                    Today's Reservations
+                </p>
+            </div>
+        </div>
+        <div class="stat-card customers">
+            <div class="stat-icon">
+                👥
+            </div>
+            <div>
+                <h2>
+                    {{ stats.total_customers }}
+                </h2>
+                <p>
+                    Customers
+                </p>
+            </div>
+        </div>
+        <div class="stat-card menu">
+            <div class="stat-icon">
+                ⏳
+            </div>
+            <div>
+                <h2>
+                    {{ stats.pending_reservations }}
+                </h2>
+                <p>
+                    Pending Reservations
+                </p>
+            </div>
+        </div>
+        <div class="stat-card payments">
+            <div class="stat-icon">
+                ⚠️
+            </div>
+            <div>
+                <h2>
+                    {{ stats.low_stock }}
+                </h2>
+                <p>
+                    Low Stock Items
+                </p>
+                {% if low_stock_alerts %}
+                    <div class="low-stock-list">
+                        {% for item in low_stock_alerts[:3] %}
+                            <div class="low-stock-item">
+                                🔴 {{ item.item_name }}
+                                <small>
+                                    ({{ item.quantity }} {{ item.unit }})
+                                </small>
+                            </div>
+                        {% endfor %}
+                        {% if low_stock_alerts|length > 3 %}
+                            <a href="/admin/inventory" class="view-more">
+                                View {{ low_stock_alerts|length - 3 }} more →
+                            </a>
+                        {% endif %}
+                    </div>
+                {% else %}
+                    <div class="stock-ok">
+                        ✅ All inventory is sufficiently stocked.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        <div class="stat-card expiration">
+            <div class="stat-icon">
+                ⏰
+            </div>
+            <div>
+                <h2>
+                    {{ expiring_items|length }}
+                </h2>
+                <p>
+                    Expiring Soon
+                </p>
+                {% if expiring_items %}
+                    {% for item in expiring_items[:3] %}
+                    <div class="low-stock-item">
+                        {{ item.item_name }}
+                        <small>
+                            {{ item.days_until_expiry }} day(s)
+                        </small>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="stock-ok">
+                        ✅ No items expiring soon.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <!-- Charts -->
+    <div class="dashboard-charts">
+        <div class="chart-card">
+            <h2>
+                Monthly Orders
+            </h2>
+            <canvas id="ordersChart"></canvas>
+        </div>
+        <div class="chart-card">
+            <h2>
+                Monthly Revenue
+            </h2>
+            <canvas id="revenueChart"></canvas>
+        </div>
+    </div>
+    <div class="chart-card">
+        <h2>
+            Order Status Overview
+        </h2>
+        <canvas id="statusChart"></canvas>
+    </div>
+    <!-- Recent Activity -->
+<div class="dashboard-bottom">
+    <!-- Recent Orders -->
+    <div class="dashboard-panel">
+        <h2>
+            📦 Recent Orders
+        </h2>
+        <table class="mini-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Status</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in recent_orders %}
+                <tr>
+                    <td>
+                        #{{ order.order_id }}
+                    </td>
+                    <td>
+                        {{ order.name }}
+                    </td>
+                    <td>
+                        <span class="status-badge {{ order.status }}">
+                            {{ order.status }}
+                        </span>
+                    </td>
+                    <td>
+                        ₱{{ order.total_amount }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <!-- Recent Reservations -->
+    <div class="dashboard-panel">
+        <h2>
+            🍽️ Recent Reservations
+        </h2>
+        <table class="mini-table">
+            <thead>
+                <tr>
+                    <th>Customer</th>
+                    <th>Table</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for reservation in recent_reservations %}
+                <tr>
+                    <td>
+                        {{ reservation.name }}
+                    </td>
+                    <td>
+                        {{ reservation.table_number }}
+                    </td>
+                    <td>
+                        <span class="status-badge {{ reservation.status }}">
+                            {{ reservation.status }}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="dashboard-panel">
+        <h2>
+            📦 Inventory Summary
+        </h2>
+        <table class="mini-table">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Stock</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in low_stock_alerts %}
+                <tr>
+                    <td>
+                        {{ item.item_name }}
+                    </td>
+                    <td>
+                        {{ item.quantity }}
+                        {{ item.unit }}
+                    </td>
+                    <td>
+                        {% if item.quantity == 0 %}
+                            🔴 Out
+                        {% else %}
+    
+                            🟠 Low
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+    <!-- Quick Actions -->
+    <div class="dashboard-actions">
+        <a href="/admin/menu" class="action-card">
+            🍔
+            <span>Menu</span>
+        </a>
+        <a href="/admin/orders" class="action-card">
+            📦
+            <span>Orders</span>
+        </a>
+        <a href="/admin/reservations" class="action-card">
+            🍽️
+            <span>Reservations</span>
+        </a>
+        <a href="/admin/payments" class="action-card">
+            💳
+            <span>Payments</span>
+        </a>
+        <a href="/admin/users" class="action-card">
+            👥
+            <span>Users</span>
+        </a>
+    </div>
+</div>
+<script>
+    window.monthlyOrders = {{ monthly_orders | tojson }};
+    window.monthlyRevenue = {{ monthly_revenue | tojson }};
+    window.orderStatus = {{ order_status | tojson }};
+    
+    console.log(window.monthlyOrders);
+    console.log(window.monthlyRevenue);
+    console.log(window.orderStatus);
+</script>
+    
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% endblock %}

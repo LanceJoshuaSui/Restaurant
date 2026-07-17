@@ -1,0 +1,120 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}
+Inventory History
+{% endblock %}
+
+{% block content %}
+
+<div class="admin-page">
+    <div class="admin-header">
+        <div>
+            <h1>Inventory History</h1>
+            <p>
+                View every inventory action performed by administrators.
+            </p>
+        </div>
+    </div>
+    <div class="history-stats">
+        <div class="history-stat-card total">
+            <div class="stat-icon">📋</div>
+            <div>
+                <h2>{{ stats.total_actions }}</h2>
+                <p>Total Actions</p>
+            </div>
+        </div>
+        <div class="history-stat-card added">
+            <div class="stat-icon">➕</div>
+            <div>
+                <h2>{{ stats.added }}</h2>
+                <p>Items Added</p>
+            </div>
+        </div>
+        <div class="history-stat-card restocked">
+            <div class="stat-icon">📦</div>
+            <div>
+                <h2>{{ stats.total_restocked }}</h2>
+                <p>Total Restocked</p>
+            </div>
+        </div>
+        <div class="history-stat-card used">
+            <div class="stat-icon">🍳</div>
+            <div>
+                <h2>{{ stats.used }}</h2>
+                <p>Stock Used</p>
+            </div>
+        </div>
+        <div class="history-stat-card edited">
+            <div class="stat-icon">✏️</div>
+            <div>
+                <h2>{{ stats.edited }}</h2>
+                <p>Edited</p>
+            </div>
+        </div>
+        <div class="history-stat-card deleted">
+            <div class="stat-icon">🗑️</div>
+            <div>
+                <h2>{{ stats.deleted }}</h2>
+                <p>Deleted</p>
+            </div>
+        </div>
+    </div>
+    <div class="table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Item</th>
+                    <th>Action</th>
+                    <th>Quantity</th>
+                    <th>Admin</th>
+                    <th>Notes</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in logs %}
+                <tr>
+                    <td>
+                        #{{ log.log_id }}
+                    </td>
+                    <td>
+                        {{ log.item_name }}
+                    </td>
+                    <td>
+                        <span class="history-badge {{ log.action }}">
+                            {{ log.action.title() }}
+                        </span>
+                    </td>
+                    <td>
+                        {% if log.action == 'used' %}
+                            -{{ log.quantity_change }}
+                        {% elif log.quantity_change > 0 %}
+                            +{{ log.quantity_change }}
+                        {% else %}
+                            {{ log.quantity_change }}
+                        {% endif %}
+                    </td>
+                    <td>
+                        {{ log.name or "Unknown" }}
+                    </td>
+                    <td>
+                        {{ log.notes }}
+                    </td>
+                    <td>
+                        {{ log.created_at }}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7">
+                        No history found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

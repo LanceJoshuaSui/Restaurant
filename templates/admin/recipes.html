@@ -1,0 +1,62 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}
+Recipe Management
+{% endblock %}
+
+{% block content %}
+
+<div class="admin-page">
+    <div class="admin-header">
+        <div>
+            <h1>Recipe Management</h1>
+            <p>
+                Manage the ingredients used for every menu item.
+            </p>
+        </div>
+    </div>
+    <div class="recipe-card">
+        <table class="recipe-table">
+            <thead>
+                <tr>
+                    <th>Menu Item</th>
+                    <th>Ingredients</th>
+                    <th>Recipe Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for recipe in recipes %}
+                <tr>
+                    <td>
+                        <strong>{{ recipe.name }}</strong>
+                    </td>
+                    <td>
+                        <span class="ingredient-count">
+                            {{ recipe.ingredients }}
+                        </span>
+                    </td>
+                    <td>
+                        {% if recipe.ingredients > 0 %}
+                            <span class="recipe-status ready">
+                                Ready
+                            </span>
+                        {% else %}
+                            <span class="recipe-status empty">
+                                No Recipe
+                            </span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="/admin/recipes/{{ recipe.item_id }}" class="recipe-btn">
+                            ✏️ Edit Recipe
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

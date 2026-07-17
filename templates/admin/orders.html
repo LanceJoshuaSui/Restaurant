@@ -1,0 +1,83 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}
+Orders Management
+{% endblock %}
+
+{% block content %}
+
+<div class="admin-page">
+    <div class="admin-header">
+        <div>
+            <h1>Orders Management</h1>
+            <p>Manage customer orders</p>
+        </div>
+    </div>
+    <div class="table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Documents</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>
+                        #{{ order.order_id }}
+                    </td>
+                    <td>
+                        {{ order.name }}
+                    </td>
+                    <td>
+                        {{ order.order_date }}
+                    </td>
+                    <td>
+                        ₱{{ order.total_amount }}
+                    </td>
+                    <td>
+                        {% if order.status == 'pending' %}
+                            <span class="status-badge pending">
+                                🟡 Pending
+                            </span>
+                        {% elif order.status == 'preparing' %}
+                            <span class="status-badge preparing">
+                                🟠 Preparing
+                            </span>
+                        {% elif order.status == 'ready' %}
+                            <span class="status-badge ready">
+                                🔵 Ready
+                            </span>
+                        {% elif order.status == 'served' %}
+                            <span class="status-badge served">
+                                🟣 Served
+                            </span>
+                        {% elif order.status == 'completed' %}
+                            <span class="status-badge completed">
+                                🟢 Completed
+                            </span>
+                        {% elif order.status == 'cancelled' %}
+                            <span class="status-badge cancelled">
+                                🔴 Cancelled
+                            </span>
+                        {% endif %}
+                    </td>
+                    <td> 
+                        </form>
+                        <a href="/admin/invoice/{{ order.order_id }}" target="_blank" class="invoice-btn">
+                            📄 Invoice
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

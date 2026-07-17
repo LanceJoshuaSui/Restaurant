@@ -1,0 +1,23 @@
+<div class="menu-card">
+    <div class="menu-image">
+        <img src="{{ item.image }}" alt="{{ item.name }}">
+    </div>
+    <div class="menu-content">
+        <h2>
+            {{ item.name }}
+        </h2>
+        <p>
+            {{ item.description }}
+        </p>
+        <div class="menu-info">
+            <span class="price">
+                ₱{{ item.price }}
+            </span>
+            <form action="/cart/add/{{ item.item_id }}" method="POST">
+                <button type="submit" class="cart-btn">
+                    Add To Cart
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

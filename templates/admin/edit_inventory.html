@@ -1,0 +1,56 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}
+Edit Inventory
+{% endblock %}
+
+{% block content %}
+
+<div class="inventory-form-page">
+    <div class="inventory-form-card">
+        <h1>Edit Inventory Item</h1>
+        <p class="inventory-subtitle">
+            Update inventory information.
+        </p>
+        <form method="POST">
+            <div class="form-group">
+                <label>Item Name</label>
+                <input type="text" name="item_name" value="{{ item.item_name }}" required>
+            </div>
+            <div class="form-group">
+                <label>Category</label>
+                <input type="text" name="category" value="{{ item.category }}">
+            </div>
+            <div class="form-group">
+                <label>Quantity</label>
+                <input type="number" name="quantity" value="{{ item.quantity }}" required>
+            </div>
+            <div class="form-group">
+                <label>Unit</label>
+                <input type="text" name="unit" value="{{ item.unit }}" required>
+            </div>
+            <div class="form-group">
+                <label>Low Stock Threshold</label>
+                <input type="number" name="threshold" value="{{ item.low_stock_threshold }}" required>
+            </div>
+            <div class="form-group">
+                <label>Date Received</label>
+                <input type="date" name="received_date" value="{{ item.received_date }}">
+            </div>
+            <div class="form-group">
+                <label>Expiration Date</label>
+                <input type="date" name="expiration_date" value="{{ item.expiration_date }}">
+            </div>
+            <div class="form-actions">
+                <a href="/admin/inventory" class="back-btn">
+                    ← Back
+                </a>
+                <button type="submit" class="reserve-btn">
+                    💾 Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

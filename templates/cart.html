@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}
+Shopping Cart
+{% endblock %}
+
+{% block content %}
+
+<section class="cart-page">
+    <div class="cart-header">
+        <h1>Shopping Cart</h1>
+        <p>
+            Review your selected items
+        </p>
+    </div>
+
+    {% if cart %}
+
+        <div class="cart-list">
+
+            {% for item in cart %}
+
+            <div class="cart-card">
+                <img src="{{ item.image }}" alt="{{ item.name }}">
+                <div class="cart-details">
+                    <h3>{{ item.name }}</h3>
+                    <p>
+                        Quantity:
+                        {{ item.quantity }}
+                    </p>
+                    <p>
+                        ₱{{ item.price }}
+                    </p>
+                </div>
+                <div class="cart-actions">
+                    <a href="/cart/decrease/{{ item.item_id }}">
+                        −
+                    </a>
+                    <span>
+                        {{ item.quantity }}
+                    </span>
+                    <a href="/cart/increase/{{ item.item_id }}">
+                        +
+                    </a>
+                    <a href="/cart/remove/{{ item.item_id }}" class="remove-btn">
+                        Remove
+                    </a>
+                </div>
+            </div>
+
+            {% endfor %}
+
+        </div>
+        <div class="cart-summary">
+            <h2>
+                Total: ₱{{ total }}
+            </h2>
+            <a href="/checkout" class="checkout-btn">
+                Place Order
+            </a>
+        </div>
+
+    {% else %}
+
+        <div class="empty-cart">
+            <h2>
+                Your cart is empty
+            </h2>
+            <a href="/menu" class="checkout-btn">
+                Browse Menu
+            </a>
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

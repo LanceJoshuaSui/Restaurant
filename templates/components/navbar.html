@@ -1,0 +1,75 @@
+<nav>
+    <div class="logo">
+        🍽 Restaurant
+    </div>
+    <ul>
+        <li>
+            <a href="/" class="{% if active_page == 'home' %}active{% endif %}">
+                Home
+            </a>
+        </li>
+        <li>
+            <a href="/menu" class="{% if active_page == 'menu' %}active{% endif %}">
+                Menu
+            </a>
+        </li>
+        <li>
+            <a href="/cart" class="{% if active_page == 'cart' %}active{% endif %}">
+                🛒 Cart
+                {% if cart_count > 0 %}
+                    <span class="cart-badge">
+                        {{ cart_count }}
+                    </span>
+                {% endif %}
+            </a>
+        </li>
+        {% if session.get('user_id') %}
+        <li class="profile-dropdown">
+            <button class="profile-btn">
+                <div class="profile-avatar">
+                    {{ session['name'][0] | upper }}
+                </div>
+                <span class="profile-name">
+                    {{ session['name'] }}
+                </span>
+                <span class="profile-arrow">
+                    ▼
+                </span>
+            </button>
+            <div class="profile-menu">
+                <a href="/orders">
+                    📦 My Orders
+                </a>
+                <a href="/my-receipts">
+                    🧾 My Receipts
+                </a>
+                <a href="/reservation">
+                    🍽 Reservations
+                </a>
+                {% if has_reservations %}
+                <a href="/my-reservations">
+                    📅 My Reservations
+                </a>
+                {% endif %}
+                {% if session.get('role') == 'admin' %}
+                <a href="/admin/dashboard">
+                    ⚙ Admin Panel
+                </a>
+                {% endif %}
+                <a href="/profile">
+                    👤 My Profile
+                </a>
+                <a href="/logout">
+                    🚪 Logout
+                </a>
+            </div>
+        </li>
+        {% else %}
+        <li>
+            <a href="/login" class="{% if active_page == 'login' %}active{% endif %}">
+                Login
+            </a>
+        </li>
+        {% endif %}
+    </ul>
+</nav>

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}
+Payment
+{% endblock %}
+
+{% block content %}
+
+<div class="payment-page">
+    <div class="payment-card">
+        <h1>
+            Payment Method
+        </h1>
+        <form method="POST">
+            <div class="payment-methods">
+                <label>
+                    <input
+                        type="radio"
+                        name="payment_method"
+                        value="cash"
+                        checked>
+
+                    💵 Cash
+                </label>
+                <label>
+                    <input
+                        type="radio"
+                        name="payment_method"
+                        value="gcash">
+
+                    📱 GCash
+                </label>
+                <label>
+                    <input
+                        type="radio"
+                        name="payment_method"
+                        value="paypal">
+
+                    🅿️ PayPal
+                </label>
+                <label>
+                    <input
+                        type="radio"
+                        name="payment_method"
+                        value="credit_card">
+
+                    💳 Credit Card
+                </label>
+                <label>
+                    <input
+                        type="radio"
+                        name="payment_method"
+                        value="debit_card">
+
+                    🏦 Debit Card
+                </label>
+            </div>
+            <div class="payment-total">
+                <h2>
+                    Total Amount
+                </h2>
+                <div class="total-price">
+                    ₱{{ amount }}
+                </div>
+            </div>
+            <button type="submit" class="pay-btn">
+                Confirm Payment
+            </button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
